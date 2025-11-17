@@ -1,5 +1,5 @@
+import type { ListResponse, Product } from "../types";
 import { apiRequest } from "./client";
-import { Product, ListResponse } from "./types";
 
 export type GetProductsParams = {
   page?: number;

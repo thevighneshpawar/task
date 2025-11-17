@@ -3,6 +3,7 @@ import { ProductList } from "./features/products/ProductList";
 import { ProductDetails } from "./features/products/ProductDetails";
 import { getProducts } from "./api/product";
 import { useEffect } from "react";
+import React from "react";
 
 export default function App() {
   const test = async () => {
