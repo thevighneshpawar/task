@@ -1,33 +1,18 @@
+import React from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import { ProductList } from "./features/products/ProductList";
+import { FloatingNavbar } from "./components/FloatingNavbar";
 import { ProductDetails } from "./features/products/ProductDetails";
-import { getProducts } from "./api/product";
-import { useEffect } from "react";
-import React from "react";
 
-export default function App() {
-  const test = async () => {
-    const res = await getProducts({ page: 1, limit: 8 });
-    console.log("Response", res);
-  };
-
-  useEffect(() => {
-    test();
-  }, []);
-
+const App: React.FC = () => {
   return (
-    <div>
-      <header>
-        <nav>
-          <Link
-            to="/"
-            aria-label="Home"
-          >
-            Listings Manager
-          </Link>
-        </nav>
-      </header>
-      <main>
+    <div
+      className="min-h-screen bg-gradient-to-b from-slate-50 to-white
+ text-gray-900"
+    >
+      <FloatingNavbar />
+
+      <main className="max-w-6xl mx-auto px-4 py-8 mt-10">
         <Routes>
           <Route
             path="/"
@@ -41,4 +26,6 @@ export default function App() {
       </main>
     </div>
   );
-}
+};
+
+export default App;
