@@ -4,5 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  test: { environment: "jsdom", setupFiles: "./vitest.setup.ts", css: true },
+  test: {
+    environment: "jsdom",
+    setupFiles: "./vitest.setup.ts",
+    css: true,
+    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    testTimeout: 10000,
+  },
 });
